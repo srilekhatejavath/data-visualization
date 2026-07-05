@@ -1,0 +1,15 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("sales.csv")
+print(df)
+plt.figure(figsize=(8,5))
+plt.bar(df["Product"], df["Sales"])
+plt.title("Product Sales")
+plt.xlabel("Product")
+plt.ylabel("Sales")
+plt.show()
+plt.figure(figsize=(6,6))
+plt.pie(df["Sales"], labels=df["Product"], autopct="%1.1f%%", startangle=90)
+plt.title("Sales Distribution")
+plt.axis("equal")
+plt.show()
